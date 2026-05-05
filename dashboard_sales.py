@@ -154,8 +154,21 @@ fig1.add_trace(go.Scatter(
     line=dict(color="rgba(255,255,255,0)"),
     name="Intervalle de confiance"
 ))
-fig1.add_vline(x=str(daily["ds"].max()), line_dash="dash",
-               line_color="white", annotation_text="Début prévision")
+fig1.add_shape(
+    type="line",
+    x0=str(daily["ds"].max()),
+    x1=str(daily["ds"].max()),
+    y0=0, y1=1,
+    yref="paper",
+    line=dict(color="white", dash="dash", width=1.5)
+)
+fig1.add_annotation(
+    x=str(daily["ds"].max()),
+    y=1, yref="paper",
+    text="Début prévision",
+    showarrow=False,
+    font=dict(color="white")
+)
 fig1.update_layout(
     template="plotly_dark", height=400,
     xaxis_title="Date", yaxis_title="Ventes ($)",
